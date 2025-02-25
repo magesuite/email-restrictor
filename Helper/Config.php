@@ -10,7 +10,8 @@ class Config
     const XML_PATH_WHITELISTED_EMAILS = 'email_restrictor/general/whitelisted_emails';
 
     public function __construct(
-        protected \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig
+        protected \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
+        protected \Magento\Framework\Serialize\SerializerInterface $serializer
     ) {
     }
 
@@ -21,8 +22,7 @@ class Config
 
     public function getWhitelistedEmails($storeId = null): array
     {
-        $emails = $this->scopeConfig->getValue(self::XML_PATH_WHITELISTED_EMAILS, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $storeId);
-        return array_filter(array_map('trim', explode("\n", $emails)));
+        return $this->serializer->unserialize($this->scopeConfig->getValue(self::XML_PATH_WHITELISTED_EMAILS, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $storeId));
     }
 
     public function isEmailAllowed($email): bool
@@ -34,7 +34,7 @@ class Config
 
         $emailDomain = substr(strrchr($email, "@"), 1);
         foreach ($whitelist as $allowed) {
-            if ($allowed === $email || $allowed === $emailDomain) {
+            if ($allowed['email'] === $email || $allowed['email'] === $emailDomain) {
                 return true;
             }
         }

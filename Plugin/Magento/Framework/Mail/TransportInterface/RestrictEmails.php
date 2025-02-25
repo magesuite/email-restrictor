@@ -13,7 +13,7 @@ class RestrictEmails
 
     public function beforeSendMessage(\Magento\Framework\Mail\TransportInterface $subject): void
     {
-        if (!$this->config->isEnabled()) {
+        if (!$this->config->isEnabled() || empty($this->config->getWhitelistedEmails())) {
             return;
         }
 
