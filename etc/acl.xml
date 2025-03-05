@@ -6,7 +6,8 @@
                 <resource id="Magento_Backend::stores">
                     <resource id="Magento_Backend::stores_settings">
                         <resource id="Magento_Config::config">
-                            <resource id="MageSuite_EmailRestrictor::config" title="MageSuite EmailRestrictor"/></resource>
+                            <resource id="MageSuite_EmailRestrictor::config" title="MageSuite EmailRestrictor"/>
+                        </resource>
                     </resource>
                 </resource>
             </resource>

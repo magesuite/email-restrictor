@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <type name="Magento\Framework\Mail\TransportInterface">
-        <plugin name="restrict_emails" type="MageSuite\EmailRestrictor\Plugin\Magento\Framework\Mail\TransportInterface\RestrictEmails"/>
+        <plugin name="restrict_emails" type="MageSuite\EmailRestrictor\Plugin\Magento\Framework\Mail\TransportInterface\RestrictEmails" sortOrder="10"/>
     </type>
 </config>
