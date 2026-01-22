@@ -6,9 +6,9 @@ namespace MageSuite\EmailRestrictor\Test\Unit\Plugin\Magento\Framework\Mail\Tran
 
 class RestrictEmailsTest extends \PHPUnit\Framework\TestCase
 {
-    protected bool $isProceedMockCalled = false;
     protected ?\Magento\TestFramework\Mail\Template\TransportBuilderMock $transportBuilderMock;
-    protected ?\Closure $proceedMock;
+    protected $proceedMock;
+    protected bool $isProceedMockCalled = false;
     protected ?\MageSuite\EmailRestrictor\Plugin\Magento\Framework\Mail\TransportInterface\RestrictEmails $model;
 
     protected function setUp(): void
@@ -44,7 +44,7 @@ class RestrictEmailsTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals($shouldProceedRun, $this->isProceedMockCalled);
     }
 
-    public static function sendMessageDataProvider(): array
+    public function sendMessageDataProvider(): array
     {
         return [
             ['valid@example.com', true],
