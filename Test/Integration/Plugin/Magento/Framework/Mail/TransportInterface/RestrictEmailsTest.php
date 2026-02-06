@@ -44,7 +44,7 @@ class RestrictEmailsTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals($shouldProceedRun, $this->isProceedMockCalled);
     }
 
-    public function sendMessageDataProvider(): array
+    public static function sendMessageDataProvider(): array
     {
         return [
             ['valid@example.com', true],
