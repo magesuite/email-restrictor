@@ -25,8 +25,8 @@ class RestrictEmailsTest extends \PHPUnit\Framework\TestCase
      * @magentoAppIsolation enabled
      * @magentoConfigFixture default/email_restrictor/general/is_enabled 1
      * @magentoConfigFixture default/email_restrictor/general/whitelist valid@example.com another.com
-     * @dataProvider sendMessageDataProvider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('sendMessageDataProvider')]
     public function testAroundSendMessageForAddress(string $email, bool $shouldProceedRun): void
     {
         $this->isProceedMockCalled = false;
